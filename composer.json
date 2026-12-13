@@ -1,0 +1,24 @@
+{
+    "name": "avpav/document-validator",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Avpav\\DocumentValidator\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\Avpav\\DocumentValidator\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "avpav",
+            "email": "avdgian.pavel@gmail.com"
+        }
+    ],
+    "require": {},
+    "require-dev": {
+        "phpunit/phpunit": "^13.5"
+    }
+}

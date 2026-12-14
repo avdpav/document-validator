@@ -18,7 +18,7 @@ final class DocumentValidator
     public function validate(Document $doc): Result
     {
         if (null === $tenant = $this->tenantRepository->find($doc->tenantId)) {
-            throw new TenantNotFoundException('Tenant not found');
+            throw new TenantNotFoundException(\sprintf('Tenant with id \'%s\' not found', $doc->tenantId));
         }
 
         if (null === $constraint = $tenant->documentConstraint) {

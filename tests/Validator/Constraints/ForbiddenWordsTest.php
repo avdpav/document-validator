@@ -38,9 +38,9 @@ class ForbiddenWordsTest extends TestCase
     #[Test]
     public function onlyExactCaseMatchesAreValidatedWhenSpecified(): void
     {
-        $value = 'Test string with multiple forbidden words';
+        $value = 'Test string with multiple Forbidden words';
 
-        $constraint = new ForbiddenWords(['test', 'forbidden'], caseSensitive: true);
+        $constraint = new ForbiddenWords(['test', 'Forbidden'], caseSensitive: true);
         $result = $constraint->validate($value);
 
         $this->assertFalse($result->isValid);

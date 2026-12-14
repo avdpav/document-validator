@@ -11,7 +11,7 @@ use Override;
 
 class ForbiddenWords implements ConstraintInterface, ValidatorInterface
 {
-    private const DEFAULT_MESSAGE = 'Word %s is not allowed';
+    private const DEFAULT_MESSAGE = 'The word \'%s\' is not allowed';
 
     public function __construct(
         private array $forbiddenWords,
@@ -40,7 +40,8 @@ class ForbiddenWords implements ConstraintInterface, ValidatorInterface
         $result = new Result();
 
         foreach ($this->forbiddenWords as $forbiddenWord) {
-            if (\in_array(\strtolower($forbiddenWord), $words)) {
+            $forbiddenWord = $this->caseSensitive ? $forbiddenWord : \strtolower($forbiddenWord);
+            if (\in_array($forbiddenWord, $words)) {
                 $result->addError(new ConstraintViolation(\sprintf($this->message, $forbiddenWord)));
             }
         }

@@ -18,13 +18,14 @@ final class StubTenantRepository implements TenantRepositoryInterface
 
     private array $tenants = [];
 
-    public function __construct()
+    public function __construct(array $tenants = [])
     {
         $this->tenants = [
             self::TENANT_WITH_NO_CONSTRAINTS => $this->createTenantWithNoConstraints(),
             self::TENANT_WITH_MAX_LENGTH_CONTRAINT => $this->createTenantWithLengthConstraint(),
             self::TENANT_WITH_FORBIDDEN_WORDS_AND_REQUIRED_KEYS => $this->createTenantWithForbiddenWordsAndRequiredKeys(),
         ];
+        $this->tenants = \array_merge($this->tenants, $tenants);
     }
 
 
